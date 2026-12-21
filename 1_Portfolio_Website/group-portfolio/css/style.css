@@ -1,197 +1,290 @@
-/* Colours: navy blue #14284b, white #ffffff, light grey #f0f2f5 */
+/* Font: IBM Plex Sans, stored in fonts/ (open licence) */
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-weight: 400;
+    font-display: swap;
+    src: url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-weight: 600;
+    font-display: swap;
+    src: url(../fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-weight: 700;
+    font-display: swap;
+    src: url(../fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2");
+}
+
+/* Design values, listed in DESIGN.md */
+:root {
+    --navy: #14284b;
+    --text: #111a22;
+    --link: #0b4fd1;
+    --paper: #ffffff;
+    --tint: #eef2f6;
+    --rule: #b8c2cc;
+    --font: "IBM Plex Sans", Arial, sans-serif;
+    --space-s: 0.75rem;
+    --space-m: 1.5rem;
+    --space-l: 2.5rem;
+    --edge: max(16px, (100% - 1080px) / 2);
+}
 
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-    color: #222222;
-    background-color: #f0f2f5;
+    font: 1.0625rem/1.6 var(--font);
+    color: var(--text);
+    background: var(--paper);
     overflow-wrap: break-word;
 }
-
-/* Header and navigation */
-header {
-    padding: 24px 16px;
-    text-align: center;
-    color: #ffffff;
-    background-color: #14284b;
-}
-
-header p {
-    margin: 0;
-}
-
-.site-title {
-    font-size: 1.8rem;
-    font-weight: bold;
-}
-
-nav {
-    background-color: #ffffff;
-    border-bottom: 3px solid #14284b;
-    /* Keep the menu visible at the top of the window while the page scrolls. */
-    position: sticky;
-    top: 0;
-    /* Sit above the page content so text scrolls underneath, not over. */
-    z-index: 10;
-}
-
-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-nav a {
-    display: block;
-    padding: 12px 16px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-/* The link being pointed at, and the link of the current page */
-nav a:hover,
-nav a[aria-current="page"] {
-    color: #ffffff;
-    background-color: #14284b;
-}
-
-/* Main content */
-main {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 16px;
-}
-
-section {
-    margin-bottom: 20px;
-    padding: 8px 24px 16px;
-    background-color: #ffffff;
-    border: 1px solid #d5d9e0;
-}
-
-h1,
-h2,
-h3,
 a {
-    color: #14284b;
+    color: var(--link);
+    text-underline-offset: 3px;
 }
-
-h3 {
-    margin-bottom: 4px;
+a:focus-visible, .table-scroll:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
 }
-
-h3 + p,
-h3 + ul {
-    margin-top: 0;
-}
-
-/* Images shrink to fit small screens */
 img {
     max-width: 100%;
     height: auto;
 }
-
+p {
+    max-width: 68ch;
+}
+h1 {
+    margin: var(--space-m) 0;
+    font-size: 2rem;
+    line-height: 1.15;
+}
+h2 {
+    margin: 0 0 var(--space-s);
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+h3 {
+    margin: var(--space-s) 0 0;
+    font-size: 1rem;
+}
+h3 + p, h3 + ul {
+    margin-top: 0.25rem;
+}
 address {
     font-style: normal;
 }
-
-/* Group members: photo beside the biography */
-.member {
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
-    padding-top: 24px;
+address p {
+    margin: 0 0 0.25rem;
 }
 
-.member img {
-    width: 200px;
-    height: 200px;
-    /* Crop the photo to a square instead of squashing it, so every
-       member's picture is the same size whatever shape it was taken in. */
+/* Header, menu, main area and footer share the same side edges */
+header, nav, main, footer {
+    padding-inline: var(--edge);
+}
+
+header {
+    padding-block: var(--space-s);
+    background: var(--navy);
+}
+header p {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+header a {
+    color: var(--paper);
+    text-decoration: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--tint);
+    border-bottom: 1px solid var(--rule);
+}
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+nav a {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+nav a[aria-current="page"] {
+    color: var(--paper);
+    background: var(--link);
+}
+
+/* Each section is a row: heading on the left, content on the right */
+section {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: var(--space-l);
+    padding-block: var(--space-m);
+    border-top: 2px solid var(--navy);
+}
+section > * {
+    grid-column: 2;
+}
+section > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+}
+section > p:first-of-type, section > ul:first-of-type {
+    margin-top: 0;
+}
+main ul {
+    padding-left: 1.1rem;
+}
+
+/* Home page: two columns, with the page links on the right */
+.home main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    column-gap: var(--space-l);
+    align-content: start;
+}
+.home h1 {
+    grid-column: 1 / -1;
+}
+.home section {
+    display: block;
+    grid-column: 1;
+}
+.home .explore {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: start;
+}
+.explore ul {
+    padding: 0;
+    list-style: none;
+}
+.explore li {
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--rule);
+}
+.explore a {
+    font-weight: 600;
+}
+
+/* Names and specialisms on the home page */
+.team {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-s);
+    margin: 0 0 var(--space-m);
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+.team li {
+    border-top: 3px solid var(--link);
+    padding-top: 0.4rem;
+}
+.team strong {
+    display: block;
+}
+
+/* Group members: square photo, then biography */
+.member {
+    grid-template-columns: 180px minmax(0, 1fr);
+}
+.member > img {
+    grid-column: 1;
+    width: 180px;
+    height: 180px;
     object-fit: cover;
-    /* Faces usually sit near the top of a portrait photo. */
     object-position: center 20%;
 }
-
-/* One photo has the face to the right of centre. */
-.member img.photo-right {
+.member > img.photo-right {
     object-position: 70% 25%;
 }
 
-.member div {
-    flex: 1;
+/* Skills table uses the full width */
+section.wide {
+    display: block;
 }
-
-.member h2 {
-    margin-top: 0;
-}
-
-/* Skills table */
 .table-scroll {
     overflow-x: auto;
 }
-
 table {
     width: 100%;
+    min-width: 44rem;
     border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.45;
 }
-
 caption {
-    padding-bottom: 8px;
+    padding-bottom: var(--space-s);
     text-align: left;
 }
-
-th,
-td {
-    padding: 8px;
+th, td {
+    padding: 0.6rem;
     text-align: left;
-    border: 1px solid #d5d9e0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
 }
-
 thead th {
-    color: #ffffff;
-    background-color: #14284b;
+    background: var(--tint);
+    border-bottom: 2px solid var(--navy);
 }
 
-/* Footer */
+.project img {
+    border: 1px solid var(--rule);
+}
+
 footer {
-    padding: 16px;
-    text-align: center;
-    color: #ffffff;
-    background-color: #14284b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: var(--space-l);
+    padding-block: var(--space-s);
+    margin-top: var(--space-l);
+    background: var(--tint);
+    border-top: 1px solid var(--rule);
 }
 
-footer a {
-    color: #ffffff;
-}
-
-/* Phones and small tablets */
-@media (max-width: 600px) {
-    /* On a phone the menu stacks into six rows, which would cover most of the
-       screen if it stayed fixed, so it scrolls away with the page instead. */
+/* Phones and small tablets: one column */
+@media (max-width: 700px) {
+    /* Three menu links per row instead of one tall stack */
     nav {
-        position: static;
+        padding-inline: 8px;
     }
-
     nav ul {
-        flex-direction: column;
-        text-align: center;
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: space-between;
     }
-
-    section {
-        padding: 8px 16px 16px;
+    nav a {
+        padding: 0.5rem;
+        white-space: nowrap;
+        font-size: 0.9375rem;
     }
-
-    .member {
-        flex-direction: column;
-        padding-top: 16px;
+    .home main, section, .member {
+        display: block;
+    }
+    .team {
+        grid-template-columns: 1fr;
+    }
+    .team strong {
+        display: inline;
+        margin-right: 0.4rem;
     }
 }
